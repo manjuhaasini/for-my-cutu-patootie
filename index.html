@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nishanth Happiness Centre ♡</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: linear-gradient(135deg, #ffe0ed, #fff5e9, #e9d9ff);
+        font-family: ui-rounded, "Trebuchet MS", sans-serif;
+        color: #8e315b;
+        text-align: center;
+        overflow-x: hidden;
+      }
+      main {
+        position: relative;
+        z-index: 2;
+        max-width: 620px;
+        margin: auto;
+        padding: 32px 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 8vw, 52px);
+        line-height: 1.05;
+        margin: 12px 0;
+      }
+      p {
+        line-height: 1.5;
+      }
+      .mascot {
+        font-size: 76px;
+        animation: bounce 1.6s infinite;
+      }
+      .tag {
+        font-size: 11px;
+        letter-spacing: 2px;
+        font-weight: bold;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 0;
+        border-radius: 22px;
+        background: #fff9;
+        box-shadow:
+          0 5px 0 #eeb0cb,
+          0 8px 25px #a9457020;
+        padding: 17px 8px;
+        font-weight: bold;
+        transition: transform 0.2s;
+      }
+      button:hover {
+        transform: scale(1.05) rotate(-2deg);
+      }
+      button:active {
+        transform: scale(0.92);
+      }
+      button span {
+        display: block;
+        font-size: 36px;
+        margin-bottom: 6px;
+      }
+      .big {
+        background: #e84e91;
+        color: white;
+        width: 100%;
+        margin-top: 14px;
+      }
+      .panel {
+        background: #fff9;
+        border: 2px solid white;
+        border-radius: 25px;
+        padding: 18px;
+        min-height: 110px;
+        display: grid;
+        place-items: center;
+      }
+      .heart {
+        position: fixed;
+        pointer-events: none;
+        z-index: 1;
+        bottom: -60px;
+        animation: float linear forwards;
+      }
+      .burst {
+        position: fixed;
+        pointer-events: none;
+        z-index: 5;
+        animation: burst 1.7s ease-out forwards;
+      }
+      .pop {
+        animation: pop 0.45s ease;
+      }
+      .small {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .meter {
+        height: 12px;
+        border-radius: 20px;
+        background: #fff;
+        overflow: hidden;
+        margin: 12px 0;
+      }
+      .fill {
+        height: 100%;
+        background: linear-gradient(90deg, #ff9bc3, #e94d91);
+        width: 0;
+        transition: width 0.5s;
+      }
+      @keyframes float {
+        to {
+          transform: translate(var(--drift), -120vh) rotate(40deg);
+          opacity: 0;
+        }
+      }
+      @keyframes burst {
+        to {
+          transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.5);
+          opacity: 0;
+        }
+      }
+      @keyframes bounce {
+        50% {
+          transform: translateY(-12px) rotate(7deg);
+        }
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.85);
+        }
+        65% {
+          transform: scale(1.06);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition: none !important;
+        }
+        .heart,
+        .burst {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tag">HAASINI'S VERY OFFICIAL SERVICE</div>
+      <div class="mascot" id="mascot">🧸</div>
+      <h1>Hi, my babyyyy! ♡</h1>
+      <p>
+        Welcome to the Nishanth Happiness Centre™<br />Bad day? Come here. I
+        got you.
+      </p>
+      <div class="tag">PICK YOUR EMERGENCY TREATMENT</div>
+      <div class="grid">
+        <button onclick="treat('kiss', event)">
+          <span>💋</span>Flying kisses</button
+        ><button onclick="treat('hug', event)">
+          <span>🫂</span>Emergency hug</button
+        ><button onclick="treat('stress', event)">
+          <span>🗑️</span>Delete my stress</button
+        ><button onclick="treat('joke', event)">
+          <span>🤡</span>Make me laugh</button
+        ><button onclick="treat('love', event)">
+          <span>💌</span>Tell me you love me</button
+        ><button onclick="treat('summon', event)">
+          <span>🐣</span>Summon girlfriend
+        </button>
+      </div>
+      <div class="panel" id="message" role="status">
+        Choose anything, my patootie. All treatments are free and unlimited.
+      </div>
+      <button class="big" onclick="treat('all', event)">
+        I WANT EVERYTHING 💗
+      </button>
+      <p class="small">
+        Girlfriend affection meter (scientifically questionable)
+      </p>
+      <div class="meter"><div class="fill" id="fill"></div></div>
+      <div id="count" class="small">0% — awaiting affection</div>
+      <p>
+        Everything will be okay, my love. I'm
+        here. I love you soooooooo muchhhhhhhhh. ♡
+      </p>
+      <div class="small">Made with love, by your very annoying girlfriend.</div>
+    </main>
+    <script>
+      const data = {
+        kiss: [
+          "💋",
+          [
+            "MWAH MWAH MWAHHHH! 100 kisses dispatched directly to your face.",
+            "One kiss for your forehead. One for your nose. 98 more to your lips.",
+          ],
+        ],
+        hug: [
+          "🫂",
+          [
+            "Come hereeeee. *squeezes you for an unnecessarily long time*",
+            "You are now trapped in a girlfriend hug. Escape is not permitted.",
+          ],
+        ],
+        stress: [
+          "✨",
+          [
+            "ERROR 404: Stress not found. Girlfriend has confiscated it.",
+            "Your problems have been forwarded to my legal team. You may rest now.",
+          ],
+        ],
+        joke: [
+          "😂",
+          [
+            "Why did the teddy bear skip dessert? Because it was stuffed. Just like us.",
+            "Are you a charger? Because without you I have no energy. Unfortunately I still have unlimited yapping.",
+            "I would fight your problems but I am one of the problem-maker.",
+          ],
+        ],
+        love: [
+          "💗",
+          [
+            "I love you chooo muchh muchh muchhhhh... and I will never stop loving you.",
+            "Out of all the humans on this planet, you are my favourite. Lucky you.",
+            "I love you till the end of the multiverse and backkk",
+          ],
+        ],
+        summon: [
+          "🐣",
+          [
+            "Girlfriend successfully summoned. Warning: she won't leave you once she enters your vicinity.",
+            "Your girlfriend is currently loading… 99% love, 1% brain cells.",
+          ],
+        ],
+        all: [
+          "💖",
+          [
+            "MAXIMUM AFFECTION ACTIVATED!!! Kisses, hugs, love and one very obsessed girlfriend coming your way.",
+          ],
+        ],
+      };
+      let n = 0;
+      const last = {};
+      function treat(k, e) {
+        let [emoji, arr] = data[k];
+        let i = ((last[k] ?? -1) + 1) % arr.length;
+        last[k] = i;
+        let m = document.getElementById("message");
+        m.textContent = arr[i];
+        m.classList.remove("pop");
+        void m.offsetWidth;
+        m.classList.add("pop");
+        document.getElementById("mascot").textContent = emoji;
+        n += k === "all" ? 100 : 20;
+        document.getElementById("fill").style.width = Math.min(n, 100) + "%";
+        document.getElementById("count").textContent =
+          n +
+          "% — " +
+          (n >= 100 ? "affection overload!!" : "more love incoming");
+        let r = e.currentTarget.getBoundingClientRect();
+        for (let j = 0; j < (k === "all" ? 85 : 35); j++) {
+          let s = document.createElement("span");
+          s.className = "burst";
+          s.textContent = [emoji, "💗", "💕", "✨", "💋"][j % 5];
+          s.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px;font-size:${18 + Math.random() * 26}px;--x:${(Math.random() - 0.5) * innerWidth * 1.5}px;--y:${(Math.random() - 0.7) * innerHeight}px;--r:${Math.random() * 720 - 360}deg`;
+          document.body.append(s);
+          setTimeout(() => s.remove(), 1800);
+        }
+      }
+      function float() {
+        let s = document.createElement("span");
+        s.className = "heart";
+        s.textContent = ["♡", "💗", "💕", "💖", "✨"][
+          Math.floor(Math.random() * 5)
+        ];
+        s.style.cssText = `left:${Math.random() * 100}%;font-size:${15 + Math.random() * 28}px;opacity:.55;--drift:${Math.random() * 160 - 80}px;animation-duration:${5 + Math.random() * 6}s`;
+        document.body.append(s);
+        setTimeout(() => s.remove(), 11500);
+      }
+      setInterval(float, 380);
+      for (let i = 0; i < 12; i++) setTimeout(float, i * 130);
+    </script>
+  </body>
+</html>
